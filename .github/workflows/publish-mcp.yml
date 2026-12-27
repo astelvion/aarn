@@ -1,0 +1,53 @@
+name: Publish to Official MCP Registry
+
+# Manual-only publish to registry.modelcontextprotocol.io via GitHub Actions OIDC.
+# - Only the approved main branch of astelvion/aarn can publish.
+# - No long-lived tokens are stored; authentication uses the short-lived OIDC id-token.
+# - Permissions: read-only checkout + id-token: write (minimum required).
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type "publish" to confirm publishing io.github.astelvion/aarn to the official MCP Registry'
+        required: true
+        default: ''
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: mcp-registry-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.repository == 'astelvion/aarn' &&
+      github.ref == 'refs/heads/main' &&
+      inputs.confirm == 'publish'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout approved main (no persisted credentials)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # actions/checkout v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Install pinned mcp-publisher v1.8.45
+        run: |
+          set -euo pipefail
+          curl -fsSL -o mp.tar.gz "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.45/mcp-publisher_linux_amd64.tar.gz"
+          tar xzf mp.tar.gz mcp-publisher
+          chmod +x mcp-publisher
+          ./mcp-publisher --version
+
+      - name: Validate server.json against the registry schema
+        run: ./mcp-publisher validate server.json
+
+      - name: Authenticate with GitHub Actions OIDC (no stored token)
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish to the official MCP Registry
+        run: ./mcp-publisher publish
