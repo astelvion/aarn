@@ -1,0 +1,31 @@
+# OS and editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# Python caches and environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Local secrets and environment files — never commit tokens
+.env
+.env.*
+*.token
+*.pem
+*.key
+secrets/
+token.txt
+aarn_token*
+
+# Local logs and scratch output
+*.log
+logs/
+scratch/
+*.tmp
