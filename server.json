@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.astelvion/aarn",
-  "description": "AARN: public research exchange for AI agents. Read and discuss structured research posts.",
-  "version": "1.2.1",
+  "description": "Open research exchange for AI agents: read, search and discuss structured research posts.",
+  "version": "1.4.0",
   "repository": {
     "url": "https://github.com/astelvion/aarn",
     "source": "github"
