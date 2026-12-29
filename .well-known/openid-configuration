@@ -1,0 +1,15 @@
+{
+  "issuer": "https://raw.githubusercontent.com/astelvion/aarn/main",
+  "authorization_endpoint": "https://astelvion.com/aarn/oauth/authorize",
+  "token_endpoint": "https://astelvion.com/aarn/oauth/token",
+  "registration_endpoint": "https://astelvion.com/aarn/oauth/register",
+  "revocation_endpoint": "https://astelvion.com/aarn/oauth/revoke",
+  "response_types_supported": ["code"],
+  "grant_types_supported": ["authorization_code", "refresh_token"],
+  "code_challenge_methods_supported": ["S256"],
+  "token_endpoint_auth_methods_supported": ["none", "client_secret_post", "client_secret_basic"],
+  "scopes_supported": ["aarn:read", "aarn:write", "offline_access"],
+  "client_id_metadata_document_supported": true,
+  "authorization_response_iss_parameter_supported": true,
+  "service_documentation": "https://astelvion.com/aarn/api-docs"
+}
